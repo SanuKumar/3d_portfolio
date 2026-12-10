@@ -27,6 +27,7 @@ import contact from "./contact.svg";
 import soundon from "./soundon.png";
 import soundoff from "./soundoff.png";
 import fitvenger from "./fitvenger.jpg";
+import travelbuddy from "./travelbuddy.svg";
 
 export {
   css,
@@ -58,4 +59,5 @@ export {
   soundon,
   soundoff,
   fitvenger,
+  travelbuddy,
 };

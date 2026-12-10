@@ -25,6 +25,7 @@ import {
   threads,
   typescript,
   fitvenger,
+  travelbuddy,
 } from "../assets/icons";
 
 export const skills = [
@@ -201,6 +202,14 @@ export const projects = [
   //   link: "https://github.com/adrianhajdin/threads",
   // },
   {
+    iconUrl: travelbuddy,
+    theme: "btn-back-green",
+    name: "TravelBuddy AI: Multi-Agent Travel Planner",
+    description:
+      "Multi-agent AI travel planner built with React, FastAPI, LangGraph, Groq, PostgreSQL, Redis, Tavily, and AviationStack. Searches flights, discovers and compares hotels, estimates budget breakdowns, generates complete itineraries with live LangGraph execution, and supports .ics calendar export and synced saved trips.",
+    link: "https://travelbuddy.iravida.in/",
+  },
+  {
     iconUrl: snapgram,
     theme: "btn-back-pink",
     name: "Broshop: eCommerce App",
@@ -223,13 +232,5 @@ export const projects = [
     description:
       "A fullstack social-media application that allows users to share their pictures with others. Users can create, edit, or delete their own posts.",
     link: "https://github.com/SanuKumar/instaverse",
-  },
-  {
-    iconUrl: summiz,
-    theme: "btn-back-yellow",
-    name: "Lyriks: Music App",
-    description:
-      "A Better Spotify 2.0 Clone Music App with React 18! (Tailwind, Shazam, Redux).",
-    link: "https://github.com/SanuKumar/lyriks",
   },
 ];

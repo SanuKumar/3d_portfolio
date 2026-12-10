@@ -6,6 +6,7 @@ import Fox from "../models/Fox";
 import Loader from "../components/Loader";
 import useAlert from "../hooks/useAlert";
 import Alert from "../components/Alert";
+import WebGLErrorBoundary from "../components/WebGLErrorBoundary";
 
 const Contact = () => {
   const formRef = useRef(null);
@@ -135,18 +136,31 @@ const Contact = () => {
       </div>
 
       <div className="lg:w-1/2 w-full l:h-auto md:h-[550px] h-[350px]">
-        <Canvas camera={{ position: [0, 0, 5], fov: 75, near: 0.1, far: 1000 }}>
-          <directionalLight intensity={2.5} position={[0, 0, 1]} />
-          <ambientLight intensity={0.5} />
-          <Suspense fallback={<Loader />}>
-            <Fox
-              position={[0.5, 0.35, 0]}
-              rotation={[12.6, -0.6, 0]}
-              scale={[0.5, 0.5, 0.5]}
-              currentAnimation={currentAnimation}
-            />
-          </Suspense>
-        </Canvas>
+        <WebGLErrorBoundary
+          fallback={
+            <div className="w-full h-full flex items-center justify-center rounded-xl bg-slate-100/80 border border-slate-200 p-6 text-center text-slate-500">
+              <p className="max-w-xs text-sm">
+                3D preview is unavailable because WebGL is disabled in this
+                browser. You can still send a message using the form.
+              </p>
+            </div>
+          }
+        >
+          <Canvas
+            camera={{ position: [0, 0, 5], fov: 75, near: 0.1, far: 1000 }}
+          >
+            <directionalLight intensity={2.5} position={[0, 0, 1]} />
+            <ambientLight intensity={0.5} />
+            <Suspense fallback={<Loader />}>
+              <Fox
+                position={[0.5, 0.35, 0]}
+                rotation={[12.6, -0.6, 0]}
+                scale={[0.5, 0.5, 0.5]}
+                currentAnimation={currentAnimation}
+              />
+            </Suspense>
+          </Canvas>
+        </WebGLErrorBoundary>
       </div>
     </section>
   );

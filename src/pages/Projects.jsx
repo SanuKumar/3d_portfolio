@@ -29,7 +29,7 @@ const Projects = () => {
               <div className="btn-front rounded-xl flex justify-center items-center">
                 <img
                   src={project.iconUrl}
-                  alt="threads"
+                  alt={project.name}
                   className="w-1/2 h-1/2 object-contain"
                 />
               </div>
